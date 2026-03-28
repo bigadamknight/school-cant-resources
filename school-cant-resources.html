@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Can't — Resources for Parents</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --text: #2c2c2c;
+    --text-light: #5a5a5a;
+    --accent: #d4a03c;
+    --accent-bg: #fdf6e8;
+    --border: #e0ddd6;
+    --card-bg: #ffffff;
+    --section-bg: #f5f4f0;
+    --link: #3a7ca5;
+    --link-hover: #2a5c7a;
+    --urgent-bg: #fef3f0;
+    --urgent-border: #e8a090;
+    --tag-free: #2d8a4e;
+    --tag-paid: #b07020;
+    --tag-uk: #5a5aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+  }
+
+  .callout {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+
+  .callout strong { color: var(--text); }
+
+  .urgent-box {
+    background: var(--urgent-bg);
+    border: 1px solid var(--urgent-border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .urgent-box h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .urgent-box ol {
+    padding-left: 1.25rem;
+  }
+
+  .urgent-box li {
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .urgent-box li strong { display: inline; }
+
+  a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+  }
+
+  /* Accordion sections */
+  details {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  summary {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  summary:hover { background: var(--section-bg); }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { display: none; content: ""; }
+
+  summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-light);
+    flex-shrink: 0;
+    margin-left: 1rem;
+    transition: transform 0.2s;
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details[open] summary {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .details-body {
+    padding: 1.25rem;
+  }
+
+  .details-body p {
+    margin-bottom: 0.75rem;
+    font-size: 0.93rem;
+  }
+
+  .details-body p:last-child { margin-bottom: 0; }
+
+  .resource {
+    display: block;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+
+  .resource:last-child { border-bottom: none; }
+
+  .resource-name {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .resource-desc {
+    color: var(--text-light);
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .tags {
+    margin-top: 0.35rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    margin-right: 0.35rem;
+  }
+
+  .tag-free { background: #e6f4ec; color: var(--tag-free); }
+  .tag-paid { background: #fdf0e0; color: var(--tag-paid); }
+  .tag-uk { background: #ededf8; color: var(--tag-uk); }
+  .tag-intl { background: #f0f0f0; color: #666; }
+  .tag-evidence { background: #e8f4f8; color: #2a7a8a; }
+
+  .helpline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .helpline-table th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    background: var(--section-bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-light);
+  }
+
+  .helpline-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .helpline-table tr:last-child td { border-bottom: none; }
+
+  .terminology {
+    background: var(--section-bg);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .terminology p { margin-bottom: 0.5rem; }
+  .terminology p:last-child { margin-bottom: 0; }
+
+  .section-intro {
+    padding: 0 1.25rem 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+
+  h2.section-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    display: block;
+    margin-top: 0.2rem;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  @media (max-width: 500px) {
+    body { padding: 1.25rem 1rem 3rem; }
+    header h1 { font-size: 1.4rem; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>School Can't — Resources for Parents</h1>
+  <p>A curated guide for parents of children struggling with school attendance, particularly those with ADHD or other additional needs. Last updated March 2026.</p>
+</header>
+
+<div class="callout">
+  <strong>A note on language:</strong> "School refusal" is falling out of favour — it implies a choice. The UK professional term is now <strong>EBSA</strong> (Emotionally Based School Avoidance). Parent communities are increasingly using <strong>"school can't"</strong> — because the child isn't refusing, they can't.
+</div>
+
+<div class="urgent-box">
+  <h2>Start here — three free things you can do today</h2>
+  <ol>
+    <li><strong><a href="https://notfineinschool.co.uk/">Not Fine In School</a></strong> — Facebook group with 78,000+ members. The biggest and most active community for UK parents dealing with this.</li>
+    <li><strong><a href="https://www.youngminds.org.uk/parent/parents-helpline/">YoungMinds Parents Helpline</a></strong> — 0808 802 5544 (Mon–Fri 9:30–4pm). Free, confidential, staffed by people who understand.</li>
+    <li><strong><a href="https://pip-ed.web.app/">PiP-Ed</a></strong> — free online programme specifically for parents of teens with school attendance problems. Evidence-based.</li>
+  </ol>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <span class="stat-number">150,000+</span>
+    <span class="stat-label">severely absent children in England (2022/23)</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">20%</span>
+    <span class="stat-label">of pupils persistently absent (doubled since 2019)</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">28%</span>
+    <span class="stat-label">of students with ADHD experience school avoidance</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">0</span>
+    <span class="stat-label">dedicated apps exist for this — a major gap</span>
+  </div>
+</div>
+
+<h2 class="section-heading">Resources</h2>
+
+<!-- COMMUNITIES -->
+<details>
+  <summary>Online communities</summary>
+  <div class="details-body">
+    <p><strong>Facebook groups</strong> — where most of the active support lives right now:</p>
+  </div>
+  <a class="resource" href="https://notfineinschool.co.uk/">
+    <span class="resource-name">Not Fine In School</span>
+    <span class="resource-desc">78,000+ members. The single biggest and most active community for UK parents dealing with school attendance. The clear #1 recommendation.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.definefine.org.uk/">
+    <span class="resource-name">Define Fine</span>
+    <span class="resource-desc">Parent-carer-led peer support, webinars, Q&amp;A sessions, 1:1 advocacy, and statutory guidance resources. Also has a closed Facebook group.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.mumsnet.com/talk/_chat/5003192-the-ebsa-support-thread-emotionally-based-school-avoidanceabsence">
+    <span class="resource-name">Mumsnet EBSA Support Thread</span>
+    <span class="resource-desc">Active rolling thread on the SEN board. Good if you don't use Facebook.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://adhdembrace.org/">
+    <span class="resource-name">ADHD Embrace</span>
+    <span class="resource-desc">Community-centred charity for parents/carers. Monthly newsletter, private forums, family advice clinics.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.facebook.com/groups/schoolphobiarefusal/">
+    <span class="resource-name">School Refusal Support Services for Phobia</span>
+    <span class="resource-desc">International Facebook group for school phobia and refusal.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-intl">International</span></span>
+  </a>
+  <a class="resource" href="https://www.facebook.com/groups/schoolphobiaschoolrefusalaustralia/">
+    <span class="resource-name">School Can't Australia</span>
+    <span class="resource-desc">Australian parent/carer peer support group on Facebook.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-intl">Australia</span></span>
+  </a>
+</details>
+
+<!-- CHARITIES & ORGANISATIONS -->
+<details>
+  <summary>UK charities &amp; organisations</summary>
+  <a class="resource" href="https://notfineinschool.co.uk/">
+    <span class="resource-name">Not Fine In School (NFIS)</span>
+    <span class="resource-desc">Peer support, resources, surveys, case law database, political action guidance. Works with Square Peg on policy.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.teamsquarepeg.co.uk/">
+    <span class="resource-name">Square Peg</span>
+    <span class="resource-desc">Policy advocacy, legal challenges, research, awareness campaigns. INSPIRE programme. Membership £39/year.</span>
+    <span class="tags"><span class="tag tag-paid">Membership</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://sunshine-support.org/">
+    <span class="resource-name">Sunshine Support</span>
+    <span class="resource-desc">EBSA-specific courses and advocacy. Sunshine Academy has courses on school avoidance. Cuppa and Chat peer support sessions.</span>
+    <span class="tags"><span class="tag tag-free">Free + paid</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://parents.actionforchildren.org.uk/">
+    <span class="resource-name">Action for Children — Parent Talk</span>
+    <span class="resource-desc">Free live chat with parenting coaches. School refusal is now their #1 issue.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://adhduk.co.uk/support/">
+    <span class="resource-name">ADHD UK</span>
+    <span class="resource-desc">Peer support meetings, webinars, and information resources for ADHD families.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.kids.org.uk/guides/school-avoidance-adhd/">
+    <span class="resource-name">Kids charity — School Avoidance &amp; ADHD Guide</span>
+    <span class="resource-desc">Specific guide covering the intersection of school avoidance and ADHD.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.specialneedsjungle.com/">
+    <span class="resource-name">Special Needs Jungle</span>
+    <span class="resource-desc">Information, articles, and guidance on school refusal and SEND rights.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+</details>
+
+<!-- LEGAL RIGHTS -->
+<details>
+  <summary>Understanding your rights (UK SEND law)</summary>
+  <div class="details-body">
+    <p>If your child has additional needs, you have legal rights around education support. These organisations can help you navigate EHCPs, school obligations, and what to do if you're being threatened with fines.</p>
+  </div>
+  <a class="resource" href="https://www.ipsea.org.uk/">
+    <span class="resource-name">IPSEA</span>
+    <span class="resource-desc">Free legal advice on SEND education rights. Advice line, tribunal helpline, model letters, jargon buster, and EHCP guidance.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://sossen.org.uk/">
+    <span class="resource-name">SOS!SEN</span>
+    <span class="resource-desc">Free telephone helpline for SEN information and advice. 020 8538 3731.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+  <a class="resource" href="https://www.definefine.org.uk/">
+    <span class="resource-name">Define Fine — Barriers to Education Guide</span>
+    <span class="resource-desc">Covers statutory rights and what schools are required to do. Practical advocacy help.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-uk">UK</span></span>
+  </a>
+</details>
+
+<!-- HELPLINES -->
+<details>
+  <summary>Helplines</summary>
+  <div class="details-body">
+    <table class="helpline-table">
+      <thead>
+        <tr><th>Service</th><th>Contact</th><th>Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.youngminds.org.uk/parent/parents-helpline/">YoungMinds Parents Helpline</a></td>
+          <td>0808 802 5544</td>
+          <td>Mon–Fri 9:30am–4pm</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.ipsea.org.uk/">IPSEA Advice Line</a></td>
+          <td>Via website booking</td>
+          <td>Scheduled callbacks</td>
+        </tr>
+        <tr>
+          <td><a href="https://sossen.org.uk/">SOS!SEN Helpline</a></td>
+          <td>020 8538 3731</td>
+          <td>Check website</td>
+        </tr>
+        <tr>
+          <td><a href="https://parents.actionforchildren.org.uk/">Action for Children Parent Talk</a></td>
+          <td>Online live chat</td>
+          <td>Check website</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<!-- PROGRAMMES & APPS -->
+<details>
+  <summary>Programmes &amp; apps</summary>
+  <div class="details-body">
+    <p>There is no dedicated app for ADHD + school avoidance. These are the closest things available:</p>
+  </div>
+  <a class="resource" href="https://pip-ed.web.app/">
+    <span class="resource-name">PiP-Ed</span>
+    <span class="resource-desc">The only evidence-based digital programme specifically for school refusal. Free, self-guided, coach-assisted. For parents of teens with attendance difficulties linked to anxiety/depression. Australian origin, works internationally.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-evidence">Evidence-based</span><span class="tag tag-intl">International</span></span>
+  </a>
+  <a class="resource" href="https://www.understood.org/en/app">
+    <span class="resource-name">Understood</span>
+    <span class="resource-desc">ADHD parenting app with behaviour tracker, personalised insights, AI assistant, and skill-building. Covers school accommodations but not school avoidance directly. US-focused.</span>
+    <span class="tags"><span class="tag tag-free">Free</span><span class="tag tag-intl">USA</span></span>
+  </a>
+  <a class="resource" href="https://www.joonapp.io/">
+    <span class="resource-name">Joon</span>
+    <span class="resource-desc">Gamified task completion for children aged 6–12 with ADHD. Kids care for a virtual pet by completing "quests" (tasks set by parents). Can help with morning routines.</span>
+    <span class="tags"><span class="tag tag-free">Free + premium</span><span class="tag tag-intl">International</span></span>
+  </a>
+  <a class="resource" href="https://schoolavoidance.org/">
+    <span class="resource-name">School Avoidance Alliance</span>
+    <span class="resource-desc">Parent community, master class courses, live expert sessions, resource library. $17.99/month. US-based but relevant content.</span>
+    <span class="tags"><span class="tag tag-paid">$17.99/mo</span><span class="tag tag-intl">USA</span></span>
+  </a>
+  <a class="resource" href="https://school-refusal.co.uk/">
+    <span class="resource-name">Calmer Teens</span>
+    <span class="resource-desc">1:1 programme for teens 13–16 with school anxiety. Hypnotherapy, NLP, neuroscience techniques. Includes parent sessions.</span>
+    <span class="tags"><span class="tag tag-paid">Paid</span><span class="tag tag-uk">UK</span></span>
+  </a>
+</details>
+
+<!-- UNDERSTANDING THE ISSUE -->
+<details>
+  <summary>Understanding school avoidance &amp; ADHD</summary>
+  <div class="details-body">
+    <p>School avoidance affects around <strong>1–2% of UK school children</strong>, rising sharply at secondary level. Since COVID, persistent absence has doubled — 20% of pupils are now persistently absent. Up to 28% of students with ADHD experience some form of school avoidance, and children with SEND are 50% more likely to struggle with attendance.</p>
+
+    <p><strong>Common approaches that help:</strong></p>
+    <p><strong>Collaborative and Proactive Solutions (CPS)</strong> — working with the child to identify and solve the underlying problems, rather than using rewards or consequences.</p>
+    <p><strong>Graded exposure / re-entry plans</strong> — a gradual, supported return to school rather than forcing full attendance immediately.</p>
+    <p><strong>EHCP / SEND support</strong> — ensuring the school environment meets the child's needs through the legal SEND framework.</p>
+    <p><strong>Alternative provision / EOTAS</strong> — Education Otherwise Than At School, when mainstream isn't working.</p>
+    <p><strong>Parent coaching</strong> — equipping parents with strategies (the PiP-Ed programme above is a good example).</p>
+
+    <p style="margin-top: 0.75rem;"><strong>Further reading:</strong></p>
+    <p><a href="https://www.additudemag.com/fear-of-school-refusal-avoidance/">ADDitude Magazine — Fear of School</a> (strong on the ADHD-specific dimension)</p>
+    <p><a href="https://www.ncl.ac.uk/press/articles/latest/2025/04/schooldistressresearch/">Newcastle University — School Distress Research (2025)</a></p>
+    <p><a href="https://www.tandfonline.com/doi/full/10.1080/01425692.2025.2552132">The "School Can't" Framework — British Journal of Sociology of Education (2025)</a></p>
+    <p><a href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2023.1237052/full">Frontiers in Psychiatry — School Distress study</a></p>
+  </div>
+</details>
+
+<!-- TERMINOLOGY -->
+<details>
+  <summary>Terminology — what to search for</summary>
+  <div class="details-body">
+    <p>The language around this is shifting, and knowing the right terms helps when searching or talking to professionals:</p>
+    <p><strong>School refusal</strong> — the legacy clinical term. Increasingly seen as stigmatising because it implies a conscious choice.</p>
+    <p><strong>EBSA (Emotionally Based School Avoidance)</strong> — the most common professional term in the UK. Used by 67% of local authorities.</p>
+    <p><strong>EBSNA (Emotionally Based School Non-Attendance)</strong> — alternative used by about 15% of UK local authorities.</p>
+    <p><strong>"School can't"</strong> — emerging framework from a 2025 academic paper. Reframes as reduced capacity rather than refusal. Increasingly used by parent communities.</p>
+    <p><strong>School distress</strong> — used by some researchers to emphasise the emotional impact.</p>
+    <p><strong>Truancy</strong> — a completely different thing. Intentional skipping without parental knowledge. Not the same.</p>
+  </div>
+</details>
+
+<!-- GAP -->
+<details>
+  <summary>The gap — why we might build something</summary>
+  <div class="details-body">
+    <p>No single product currently combines: peer community + daily practical guidance + UK legal/SEND information + progress tracking + crisis support for those acute morning episodes.</p>
+    <p>The closest thing is the Not Fine In School Facebook group, but that requires Facebook and has no structured tools. Everything else is either a charity website, a scattered Facebook group, or an expensive 1:1 programme.</p>
+    <p>The population is large (150,000+ severely absent children in England, rising fast) and underserved by technology. Parents need:</p>
+    <p><strong>Connection</strong> — with others in the same situation, without needing Facebook.</p>
+    <p><strong>Practical guidance</strong> — "What do I do on Monday morning when my child won't get out of bed?"</p>
+    <p><strong>Legal information</strong> — UK-specific SEND law, EHCPs, what schools can and cannot do about fines.</p>
+    <p><strong>A professional directory</strong> — finding therapists and educational psychologists who understand EBSA.</p>
+    <p><strong>Progress tracking</strong> — logging attendance, identifying triggers, tracking what helps.</p>
+    <p><strong>Crisis support</strong> — real-time help during those acute morning episodes.</p>
+    <p style="margin-top: 0.5rem; color: var(--text-light); font-style: italic;">If you're interested in helping build this, get in touch. This is something we're actively exploring.</p>
+  </div>
+</details>
+
+<footer>
+  <p>Researched March 2026. This is a community resource — not professional medical or legal advice. If your child is in crisis, contact <a href="https://www.youngminds.org.uk/parent/parents-helpline/">YoungMinds</a> (0808 802 5544) or your GP.</p>
+</footer>
+
+</body>
+</html>
